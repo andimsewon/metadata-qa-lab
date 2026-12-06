@@ -1,0 +1,16 @@
+{
+  "run_type": "fixture",
+  "root": "..",
+  "schemas": "schemas",
+  "records": "data/synthetic/records.jsonl",
+  "reference": "data/synthetic/reference.jsonl",
+  "taxonomy": "data/synthetic/demo_taxonomy.json",
+  "split": "development set: all 16 records were seen while writing the prompts, references and fixtures",
+  "annotation_status": "written for this demonstration in December 2026 with an AI assistant; not reviewed by a second person",
+  "runs": [
+    {"name": "demo_v1", "prompt": "prompts/demo_v1.md", "outputs": "examples/outputs/demo_v1.fixture.jsonl"},
+    {"name": "demo_v2", "prompt": "prompts/demo_v2.md", "outputs": "examples/outputs/demo_v2.fixture.jsonl"}
+  ],
+  "output_dir": "results",
+  "report_name": "fixture_demo"
+}
