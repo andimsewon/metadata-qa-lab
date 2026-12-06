@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "record.schema.json",
+  "title": "Source record",
+  "description": "One innovation record given to the prompt. Records in this repository are synthetic.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_id", "source_text", "provenance"],
+  "properties": {
+    "record_id": {"type": "string", "pattern": "^SYN-[0-9]{3}$"},
+    "source_text": {"type": "string", "minLength": 1},
+    "provenance": {"const": "synthetic"}
+  }
+}

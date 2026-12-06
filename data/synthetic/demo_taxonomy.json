@@ -1,0 +1,63 @@
+{
+  "name": "Demonstration use-case taxonomy",
+  "version": "demo-0.1",
+  "status": "Written for this repository. It is not an institutional taxonomy.",
+  "selection": {
+    "multi_label": true,
+    "max_labels": 3,
+    "narrow_labels_only": true,
+    "rule": "Choose the need the innovation serves, not the technology it uses. Take one label per area first; a second label from the same area only if it is also a main purpose and there is room."
+  },
+  "areas": [
+    {
+      "area": "Production",
+      "labels": [
+        {"label": "Soil fertility management", "include": "Improving or maintaining soil nutrients and structure.", "exclude": "Water supply to crops (use Water management and irrigation)."},
+        {"label": "Water management and irrigation", "include": "Deciding when and how much to water, irrigation, water saving on farm.", "exclude": "Weather forecasts as such (use Climate information services)."},
+        {"label": "Pest and disease management", "include": "Preventing, identifying or treating crop pests and diseases.", "exclude": "Animal health (use Livestock health)."},
+        {"label": "Seed and planting material", "include": "Access to, storage of or quality of seed and planting material.", "exclude": "Selling harvested grain (use Market linkage)."},
+        {"label": "Livestock health", "include": "Animal health, vaccination, veterinary records.", "exclude": "Selling animal products (use Market linkage)."}
+      ]
+    },
+    {
+      "area": "Post-harvest and markets",
+      "labels": [
+        {"label": "Storage and cold chain", "include": "Keeping produce from spoiling after harvest: storage, cooling, drying.", "exclude": "Energy supply when energy is only how the store works (do not add Renewable energy use)."},
+        {"label": "Processing and value addition", "include": "Turning produce or by-products into a different product for sale.", "exclude": "Storage without changing the product."},
+        {"label": "Market linkage", "include": "Connecting producers with buyers or aggregators.", "exclude": "Price information alone (use Price and market information)."},
+        {"label": "Price and market information", "include": "Sharing prices, demand or market conditions.", "exclude": "Arranging sales (use Market linkage)."}
+      ]
+    },
+    {
+      "area": "Finance and risk",
+      "labels": [
+        {"label": "Credit and savings", "include": "Loans, savings groups, input credit.", "exclude": "Payment channels alone (use Digital payments)."},
+        {"label": "Insurance", "include": "Cover against losses, including index-based insurance.", "exclude": "Weather data without cover (use Climate information services)."},
+        {"label": "Digital payments", "include": "Paying or receiving money through phones or digital accounts, when this is a stated purpose.", "exclude": "A payment step that the text does not mention."}
+      ]
+    },
+    {
+      "area": "Natural resources and climate",
+      "labels": [
+        {"label": "Climate information services", "include": "Weather forecasts, seasonal outlooks, climate alerts for decisions.", "exclude": "General advice with no weather content (use Farmer training and extension)."},
+        {"label": "Renewable energy use", "include": "Providing energy access where energy is itself a stated purpose.", "exclude": "Solar or other power that only runs equipment serving another need."},
+        {"label": "Land and forest restoration", "include": "Planting trees, restoring degraded land, agroforestry.", "exclude": "Soil inputs on cropland only (use Soil fertility management)."}
+      ]
+    },
+    {
+      "area": "Nutrition and food safety",
+      "labels": [
+        {"label": "Food safety testing", "include": "Testing food or feed for contaminants before sale or use.", "exclude": "Storage practices that prevent spoilage (use Storage and cold chain)."},
+        {"label": "Diet diversification", "include": "Increasing the variety of foods people eat.", "exclude": "Food production with no stated diet purpose."}
+      ]
+    },
+    {
+      "area": "Knowledge and skills",
+      "labels": [
+        {"label": "Farmer training and extension", "include": "Advice or training delivered to farmers by advisers, apps or courses.", "exclude": "Farmer-to-farmer exchange as the main channel (use Peer learning networks)."},
+        {"label": "Peer learning networks", "include": "Farmers learning from each other as the main channel.", "exclude": "Advice from experts only."}
+      ]
+    }
+  ],
+  "no_fit": "If no label fits, return an empty list and set needs_review to true."
+}

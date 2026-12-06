@@ -1,0 +1,22 @@
+# Environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Local secrets
+.env
+.env.*
+*.key
+
+# Private working notes never belong in this repository
+private/
+*private_inventory*
+*.private.md
+
+# Scratch output from ad-hoc runs (results/ itself is tracked)
+results/scratch/

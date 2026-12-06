@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "output.schema.json",
+  "title": "Structured output",
+  "description": "What the prompt must return for one record. Every key is required. Missing information is expressed with null or an empty list, never by leaving a key out. Label membership in the taxonomy is checked separately by the evaluator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "innovation_name",
+    "use_cases",
+    "countries_of_use",
+    "outcome_type",
+    "evidence",
+    "needs_review",
+    "review_reason"
+  ],
+  "properties": {
+    "record_id": {"type": "string", "pattern": "^SYN-[0-9]{3}$"},
+    "innovation_name": {
+      "description": "Name of the innovation itself. null when the record gives no name.",
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "use_cases": {
+      "description": "Narrow labels from the demonstration taxonomy. Empty when no label fits.",
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "countries_of_use": {
+      "description": "Countries the record names as places where the innovation is used or piloted. Empty when none are named.",
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "outcome_type": {
+      "description": "measured: the record reports a measured result; claimed: benefits, targets or testimonials without measurement; none: no benefit stated.",
+      "enum": ["measured", "claimed", "none"]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "value", "quote"],
+        "properties": {
+          "field": {"enum": ["innovation_name", "use_cases", "countries_of_use", "outcome_type"]},
+          "value": {"type": "string", "minLength": 1},
+          "quote": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "needs_review": {"type": "boolean"},
+    "review_reason": {"type": ["string", "null"]}
+  },
+  "if": {"properties": {"needs_review": {"const": true}}},
+  "then": {"properties": {"review_reason": {"type": "string", "minLength": 1}}},
+  "else": {"properties": {"review_reason": {"type": "null"}}}
+}

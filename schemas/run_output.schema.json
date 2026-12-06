@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run_output.schema.json",
+  "title": "Run output envelope",
+  "description": "One line per record in an outputs file. raw_output holds the response text exactly as returned, so unparseable responses stay available for reporting.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_id", "source", "prompt_version", "status", "raw_output"],
+  "properties": {
+    "record_id": {"type": "string", "pattern": "^SYN-[0-9]{3}$"},
+    "source": {
+      "description": "fixture: hand-written illustrative output. model: a response from a real model call.",
+      "enum": ["fixture", "model"]
+    },
+    "prompt_version": {"type": "string", "minLength": 1},
+    "status": {
+      "description": "ok: a response was received. error: the request failed and raw_output is null.",
+      "enum": ["ok", "error"]
+    },
+    "raw_output": {"type": ["string", "null"]},
+    "error": {"type": "string"},
+    "fixture_note": {"type": "string"},
+    "model": {"type": "string"},
+    "settings": {"type": "object"},
+    "started_at": {"type": "string"},
+    "duration_s": {"type": "number"}
+  },
+  "if": {"properties": {"status": {"const": "ok"}}},
+  "then": {"properties": {"raw_output": {"type": "string"}}},
+  "else": {"required": ["error"], "properties": {"raw_output": {"type": "null"}}}
+}

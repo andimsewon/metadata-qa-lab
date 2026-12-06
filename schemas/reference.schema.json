@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reference.schema.json",
+  "title": "Reference annotation",
+  "description": "Expected values for one synthetic record. Written for this demonstration and not independently reviewed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "case_focus",
+    "innovation_name",
+    "use_cases",
+    "countries_of_use",
+    "countries_other_roles",
+    "outcome_type",
+    "needs_review",
+    "notes"
+  ],
+  "properties": {
+    "record_id": {"type": "string", "pattern": "^SYN-[0-9]{3}$"},
+    "case_focus": {"type": "string", "minLength": 1},
+    "innovation_name": {
+      "description": "Accepted names. An empty list means the correct output is null.",
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "use_cases": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["determinate", "expect_empty", "required_any", "acceptable"],
+      "properties": {
+        "determinate": {
+          "description": "false when the annotator could not settle the acceptable set; such records are left out of the classification acceptance rate.",
+          "type": "boolean"
+        },
+        "expect_empty": {"type": "boolean"},
+        "required_any": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "acceptable": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "countries_of_use": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "countries_other_roles": {
+      "description": "Countries the record names in another role, for example a funder or developer.",
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "outcome_type": {"enum": ["measured", "claimed", "none"]},
+    "needs_review": {"type": "boolean"},
+    "notes": {"type": "string", "minLength": 1}
+  }
+}
