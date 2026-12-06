@@ -1,0 +1,713 @@
+{
+  "provenance": {
+    "run_id": "fixture-20261206T165159Z-59f86646",
+    "date_utc": "2026-12-06T16:51:59+00:00",
+    "run_type": "fixture",
+    "run_type_label": "Illustrative fixture evaluation",
+    "config": "configs/fixture_demo.json",
+    "records": {
+      "path": "data/synthetic/records.jsonl",
+      "sha256": "59f8664617d311f3736a6b68db65134620c6c3a6a83cbaea105869a983edb00d",
+      "count": 16,
+      "split": "development set: all 16 records were seen while writing the prompts, references and fixtures"
+    },
+    "reference": {
+      "path": "data/synthetic/reference.jsonl",
+      "sha256": "7b4e1f00dcccf1569d86e29b98a219a5d154682636b8affc2fe053c5a6fd11e6",
+      "annotation_status": "written for this demonstration in December 2026 with an AI assistant; not reviewed by a second person"
+    },
+    "taxonomy": {
+      "path": "data/synthetic/demo_taxonomy.json",
+      "version": "demo-0.1",
+      "sha256": "8c7d3ca8a2bd323feaaa06d71ab850047577e0a84c4984a506228e48dfc1aafe"
+    },
+    "runs": [
+      {
+        "name": "demo_v1",
+        "prompt": "prompts/demo_v1.md",
+        "prompt_sha256": "71ac720e2e426a63e6fea10dd8b3516cc43b69740f6b3864aa2020e875587b32",
+        "outputs": "examples/outputs/demo_v1.fixture.jsonl",
+        "outputs_sha256": "e3037033b94f1f74505c33f2eeed644c4290cf1142ed10e3dfd779f13c2f96ad"
+      },
+      {
+        "name": "demo_v2",
+        "prompt": "prompts/demo_v2.md",
+        "prompt_sha256": "aa105706870267e85aaed0b9c621b2a2cc37b1964a8ee1785b04bd3835ee9632",
+        "outputs": "examples/outputs/demo_v2.fixture.jsonl",
+        "outputs_sha256": "641b556fe960098946306af5de465a995feadc3da5753e76adda7b655f2199a6"
+      }
+    ],
+    "model": "not applicable (fixture outputs)",
+    "evaluator_version": "0.1.0",
+    "python": "3.13.18",
+    "jsonschema": "4.26.0"
+  },
+  "runs": {
+    "demo_v1": {
+      "counts": {
+        "attempted": 16,
+        "responses": 16,
+        "request_failed": 0,
+        "unparseable": 1,
+        "invalid": 1,
+        "valid": 14
+      },
+      "metrics": {
+        "schema_valid": {
+          "numerator": 14,
+          "denominator": 16,
+          "rate": 0.875,
+          "note": "valid outputs / attempted records"
+        },
+        "name_accepted": {
+          "numerator": 12,
+          "denominator": 16,
+          "rate": 0.75,
+          "note": "accepted names (or null when the record gives none) / attempted records"
+        },
+        "use_cases_acceptable": {
+          "numerator": 5,
+          "denominator": 15,
+          "rate": 0.3333333333333333,
+          "note": "acceptable label sets / records with a determinate reference (1 ambiguous record(s) excluded)"
+        },
+        "country_unsupported": {
+          "numerator": 11,
+          "denominator": 25,
+          "rate": 0.44,
+          "note": "country values that are not a named place of use / country values in valid outputs (wrong role 4, not named 7)"
+        },
+        "country_omitted": {
+          "numerator": 3,
+          "denominator": 17,
+          "rate": 0.17647058823529413,
+          "note": "reference countries missing from the output / reference countries in attempted records"
+        },
+        "outcome_correct": {
+          "numerator": 11,
+          "denominator": 16,
+          "rate": 0.6875,
+          "note": "correct outcome type / attempted records"
+        },
+        "outcome_overstated": {
+          "numerator": 3,
+          "denominator": 16,
+          "rate": 0.1875,
+          "note": "outcome type stronger than the reference (e.g. claimed read as measured) / attempted records"
+        },
+        "review_appropriate": {
+          "numerator": 11,
+          "denominator": 16,
+          "rate": 0.6875,
+          "note": "review flag matches the reference / attempted records (overconfident 3, over-abstaining 0)"
+        },
+        "quotes_found": {
+          "numerator": 21,
+          "denominator": 23,
+          "rate": 0.9130434782608695,
+          "note": "evidence quotes found verbatim in the source / quotes in valid outputs (structural check only)"
+        }
+      },
+      "diagnostics": {
+        "area_labels_returned": 1,
+        "review_overconfident": 3,
+        "review_over_abstaining": 0,
+        "country_wrong_role": 4,
+        "country_not_named": 7
+      },
+      "records": [
+        {
+          "record_id": "SYN-001",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 2,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 2,
+          "quotes_total": 2
+        },
+        {
+          "record_id": "SYN-002",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "not acceptable",
+          "area_labels": 0,
+          "country_supported": 0,
+          "country_wrong_role": 0,
+          "country_not_named": 1,
+          "country_omitted": 0,
+          "outcome": "overstated",
+          "review": "appropriate",
+          "quotes_found": 1,
+          "quotes_total": 2
+        },
+        {
+          "record_id": "SYN-003",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "not acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 1,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "overstated",
+          "review": "appropriate",
+          "quotes_found": 2,
+          "quotes_total": 2
+        },
+        {
+          "record_id": "SYN-004",
+          "status": "invalid",
+          "reasons": [
+            "unknown use-case label: 'Climate-smart agriculture'"
+          ],
+          "name_ok": false,
+          "use_cases": "not assessed",
+          "area_labels": 0,
+          "country_supported": 0,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 1,
+          "outcome": "not assessed",
+          "review": "not assessed",
+          "quotes_found": 0,
+          "quotes_total": 0
+        },
+        {
+          "record_id": "SYN-005",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "not acceptable",
+          "area_labels": 1,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 1,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 2,
+          "quotes_total": 2
+        },
+        {
+          "record_id": "SYN-006",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 2,
+          "country_wrong_role": 1,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 2,
+          "quotes_total": 2
+        },
+        {
+          "record_id": "SYN-007",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": false,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 1,
+          "quotes_total": 1
+        },
+        {
+          "record_id": "SYN-008",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "not acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 3,
+          "country_omitted": 0,
+          "outcome": "overstated",
+          "review": "appropriate",
+          "quotes_found": 2,
+          "quotes_total": 2
+        },
+        {
+          "record_id": "SYN-009",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": false,
+          "use_cases": "not acceptable",
+          "area_labels": 0,
+          "country_supported": 0,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "overconfident",
+          "quotes_found": 1,
+          "quotes_total": 1
+        },
+        {
+          "record_id": "SYN-010",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "not acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 2,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 1,
+          "quotes_total": 1
+        },
+        {
+          "record_id": "SYN-011",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "excluded (ambiguous reference)",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "overconfident",
+          "quotes_found": 1,
+          "quotes_total": 1
+        },
+        {
+          "record_id": "SYN-012",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "not acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "overconfident",
+          "quotes_found": 1,
+          "quotes_total": 1
+        },
+        {
+          "record_id": "SYN-013",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "not acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 1,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 2,
+          "quotes_total": 2
+        },
+        {
+          "record_id": "SYN-014",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 1,
+          "quotes_total": 2
+        },
+        {
+          "record_id": "SYN-015",
+          "status": "unparseable",
+          "reasons": [
+            "not valid JSON: Unterminated string starting at at char 277"
+          ],
+          "name_ok": false,
+          "use_cases": "not assessed",
+          "area_labels": 0,
+          "country_supported": 0,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 2,
+          "outcome": "not assessed",
+          "review": "not assessed",
+          "quotes_found": 0,
+          "quotes_total": 0
+        },
+        {
+          "record_id": "SYN-016",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 1,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 2,
+          "quotes_total": 2
+        }
+      ]
+    },
+    "demo_v2": {
+      "counts": {
+        "attempted": 16,
+        "responses": 16,
+        "request_failed": 0,
+        "unparseable": 0,
+        "invalid": 0,
+        "valid": 16
+      },
+      "metrics": {
+        "schema_valid": {
+          "numerator": 16,
+          "denominator": 16,
+          "rate": 1.0,
+          "note": "valid outputs / attempted records"
+        },
+        "name_accepted": {
+          "numerator": 16,
+          "denominator": 16,
+          "rate": 1.0,
+          "note": "accepted names (or null when the record gives none) / attempted records"
+        },
+        "use_cases_acceptable": {
+          "numerator": 15,
+          "denominator": 15,
+          "rate": 1.0,
+          "note": "acceptable label sets / records with a determinate reference (1 ambiguous record(s) excluded)"
+        },
+        "country_unsupported": {
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "note": "country values that are not a named place of use / country values in valid outputs (wrong role 0, not named 0)"
+        },
+        "country_omitted": {
+          "numerator": 1,
+          "denominator": 17,
+          "rate": 0.058823529411764705,
+          "note": "reference countries missing from the output / reference countries in attempted records"
+        },
+        "outcome_correct": {
+          "numerator": 15,
+          "denominator": 16,
+          "rate": 0.9375,
+          "note": "correct outcome type / attempted records"
+        },
+        "outcome_overstated": {
+          "numerator": 1,
+          "denominator": 16,
+          "rate": 0.0625,
+          "note": "outcome type stronger than the reference (e.g. claimed read as measured) / attempted records"
+        },
+        "review_appropriate": {
+          "numerator": 15,
+          "denominator": 16,
+          "rate": 0.9375,
+          "note": "review flag matches the reference / attempted records (overconfident 0, over-abstaining 1)"
+        },
+        "quotes_found": {
+          "numerator": 59,
+          "denominator": 59,
+          "rate": 1.0,
+          "note": "evidence quotes found verbatim in the source / quotes in valid outputs (structural check only)"
+        }
+      },
+      "diagnostics": {
+        "area_labels_returned": 0,
+        "review_overconfident": 0,
+        "review_over_abstaining": 1,
+        "country_wrong_role": 0,
+        "country_not_named": 0
+      },
+      "records": [
+        {
+          "record_id": "SYN-001",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 2,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 5,
+          "quotes_total": 5
+        },
+        {
+          "record_id": "SYN-002",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 0,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "over-abstaining",
+          "quotes_found": 2,
+          "quotes_total": 2
+        },
+        {
+          "record_id": "SYN-003",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 5,
+          "quotes_total": 5
+        },
+        {
+          "record_id": "SYN-004",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 4,
+          "quotes_total": 4
+        },
+        {
+          "record_id": "SYN-005",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 4,
+          "quotes_total": 4
+        },
+        {
+          "record_id": "SYN-006",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 2,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 5,
+          "quotes_total": 5
+        },
+        {
+          "record_id": "SYN-007",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 4,
+          "quotes_total": 4
+        },
+        {
+          "record_id": "SYN-008",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 4,
+          "quotes_total": 4
+        },
+        {
+          "record_id": "SYN-009",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 0,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 0,
+          "quotes_total": 0
+        },
+        {
+          "record_id": "SYN-010",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "overstated",
+          "review": "appropriate",
+          "quotes_found": 4,
+          "quotes_total": 4
+        },
+        {
+          "record_id": "SYN-011",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "excluded (ambiguous reference)",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 4,
+          "quotes_total": 4
+        },
+        {
+          "record_id": "SYN-012",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 2,
+          "quotes_total": 2
+        },
+        {
+          "record_id": "SYN-013",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 5,
+          "quotes_total": 5
+        },
+        {
+          "record_id": "SYN-014",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 3,
+          "quotes_total": 3
+        },
+        {
+          "record_id": "SYN-015",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 1,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 4,
+          "quotes_total": 4
+        },
+        {
+          "record_id": "SYN-016",
+          "status": "valid",
+          "reasons": [],
+          "name_ok": true,
+          "use_cases": "acceptable",
+          "area_labels": 0,
+          "country_supported": 1,
+          "country_wrong_role": 0,
+          "country_not_named": 0,
+          "country_omitted": 0,
+          "outcome": "correct",
+          "review": "appropriate",
+          "quotes_found": 4,
+          "quotes_total": 4
+        }
+      ]
+    }
+  }
+}
